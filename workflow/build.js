@@ -37,8 +37,9 @@ settings();
 getAll('Get approvals', APP);
 code('Check and plan', `${engine}
 const q = $('Quote signed').first().json.body, seen = ${rows('Get approvals')}.find(r => r.quote_id === q.quote_id && r.status !== 'rejected');
-if (seen) return [];                                        // the same quote sent twice is billed once
+if (seen && seen.client === q.client) return [];            // the same quote sent twice is billed once
 const flags = checkQuote(q); let plan = [], broken = '';
+if (seen) flags.push({ code: 'quote_id_in_use', message: 'This quote number is already in use for ' + seen.client + '.' });
 try { plan = planInvoices(q); } catch (e) { broken = e.message; }
 if (broken) flags.push({ code: 'cannot_plan', message: broken });
 return [{ json: { quote_id: q.quote_id, client: q.client, total: plan.reduce((a, p) => a + cents(p.total), 0) / 100, flags: flags.map(f => f.message).join(' | '), status: 'waiting', approval_link: $execution.resumeFormUrl } }];`);
