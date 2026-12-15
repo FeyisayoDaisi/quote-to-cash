@@ -1,0 +1,266 @@
+{
+  "id": "QtcSetup",
+  "name": "Quote to Cash 0: run once to set up",
+  "nodes": [
+    {
+      "id": "run-once",
+      "name": "Run once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "make-the-invoice-table",
+      "name": "Make the invoice table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "qtc_invoices",
+        "options": {
+          "createIfNotExists": true
+        },
+        "columns": {
+          "column": [
+            {
+              "name": "invoice",
+              "type": "string"
+            },
+            {
+              "name": "quote_id",
+              "type": "string"
+            },
+            {
+              "name": "client",
+              "type": "string"
+            },
+            {
+              "name": "owner",
+              "type": "string"
+            },
+            {
+              "name": "billing_email",
+              "type": "string"
+            },
+            {
+              "name": "po_number",
+              "type": "string"
+            },
+            {
+              "name": "period",
+              "type": "string"
+            },
+            {
+              "name": "invoice_date",
+              "type": "string"
+            },
+            {
+              "name": "due_date",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "accounting",
+              "type": "string"
+            },
+            {
+              "name": "approved_by",
+              "type": "string"
+            },
+            {
+              "name": "last_reminded",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "string"
+            },
+            {
+              "name": "note_until",
+              "type": "string"
+            },
+            {
+              "name": "net",
+              "type": "number"
+            },
+            {
+              "name": "tax",
+              "type": "number"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            },
+            {
+              "name": "paid",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "make-the-payment-table",
+      "name": "Make the payment table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "qtc_payments",
+        "options": {
+          "createIfNotExists": true
+        },
+        "columns": {
+          "column": [
+            {
+              "name": "payment_id",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "payer",
+              "type": "string"
+            },
+            {
+              "name": "reference",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "applied_to",
+              "type": "string"
+            },
+            {
+              "name": "why",
+              "type": "string"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "make-the-approval-table",
+      "name": "Make the approval table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "qtc_approvals",
+        "options": {
+          "createIfNotExists": true
+        },
+        "columns": {
+          "column": [
+            {
+              "name": "quote_id",
+              "type": "string"
+            },
+            {
+              "name": "client",
+              "type": "string"
+            },
+            {
+              "name": "flags",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "approval_link",
+              "type": "string"
+            },
+            {
+              "name": "decided_by",
+              "type": "string"
+            },
+            {
+              "name": "decided_at",
+              "type": "string"
+            },
+            {
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Make the invoice table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the invoice table": {
+      "main": [
+        [
+          {
+            "node": "Make the payment table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the payment table": {
+      "main": [
+        [
+          {
+            "node": "Make the approval table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

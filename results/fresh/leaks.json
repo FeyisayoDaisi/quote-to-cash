@@ -1,0 +1,177 @@
+[
+ {
+  "quote_id": "Q-3005",
+  "client": "Pine Health Group",
+  "period": "2026-10",
+  "type": "wrong_amount",
+  "amount": -46.4,
+  "invoice": "INV-5020"
+ },
+ {
+  "quote_id": "Q-3006",
+  "client": "Lark Health Group",
+  "period": "2026-11",
+  "type": "never_invoiced",
+  "amount": 2574
+ },
+ {
+  "quote_id": "Q-3024",
+  "client": "Iris Logistics Inc",
+  "period": "setup",
+  "type": "wrong_amount",
+  "amount": 100,
+  "invoice": "INV-5055"
+ },
+ {
+  "quote_id": "Q-3024",
+  "client": "Iris Logistics Inc",
+  "period": "2026-07",
+  "type": "billed_twice",
+  "amount": -3060,
+  "invoice": "INV-5057"
+ },
+ {
+  "quote_id": "Q-3025",
+  "client": "Falcon Freight LLC",
+  "period": "2026-09",
+  "type": "wrong_amount",
+  "amount": 86.4,
+  "invoice": "INV-5060"
+ },
+ {
+  "quote_id": "Q-3027",
+  "client": "Lark Textiles LLC",
+  "period": "2026-06",
+  "type": "never_invoiced",
+  "amount": 88.3
+ },
+ {
+  "quote_id": "Q-3030",
+  "client": "Yarrow Freight Inc",
+  "period": "2026-09",
+  "type": "never_invoiced",
+  "amount": 646.08
+ },
+ {
+  "quote_id": "Q-3050",
+  "client": "Kestrel Legal LLC",
+  "period": "2026-10",
+  "type": "never_invoiced",
+  "amount": 334
+ },
+ {
+  "quote_id": "Q-3056",
+  "client": "Alder Legal Inc",
+  "period": "setup",
+  "type": "never_invoiced",
+  "amount": 3000
+ },
+ {
+  "quote_id": "Q-3068",
+  "client": "Maple Analytics Inc",
+  "period": "2026-11",
+  "type": "billed_twice",
+  "amount": -297,
+  "invoice": "INV-5172"
+ },
+ {
+  "quote_id": "Q-3075",
+  "client": "Quartz Logistics Inc",
+  "period": "setup",
+  "type": "wrong_amount",
+  "amount": 268.75,
+  "invoice": "INV-5186"
+ },
+ {
+  "quote_id": "Q-3076",
+  "client": "Birch Foods LLC",
+  "period": "setup",
+  "type": "never_invoiced",
+  "amount": 500
+ },
+ {
+  "quote_id": "Q-3080",
+  "client": "Dune Legal Ltd",
+  "period": "2026-11",
+  "type": "wrong_amount",
+  "amount": -51.81,
+  "invoice": "INV-5200"
+ },
+ {
+  "quote_id": "Q-3081",
+  "client": "Tamar Analytics Inc",
+  "period": "2026-10",
+  "type": "billed_twice",
+  "amount": -3748.16,
+  "invoice": "INV-5203"
+ },
+ {
+  "quote_id": "Q-3095",
+  "client": "Kestrel Legal LLC",
+  "period": "setup",
+  "type": "wrong_amount",
+  "amount": 500,
+  "invoice": "INV-5234"
+ },
+ {
+  "quote_id": "Q-3099",
+  "client": "Umber Legal Group",
+  "period": "2026-09",
+  "type": "never_invoiced",
+  "amount": 1458
+ },
+ {
+  "quote_id": "Q-3105",
+  "client": "Willow Logistics Inc",
+  "period": "2026-09",
+  "type": "never_invoiced",
+  "amount": 100
+ },
+ {
+  "quote_id": "Q-3106",
+  "client": "Raven Media Inc",
+  "period": "2026-07",
+  "type": "never_invoiced",
+  "amount": 1299
+ },
+ {
+  "quote_id": "Q-3115",
+  "client": "Iris Freight Group",
+  "period": "setup",
+  "type": "wrong_amount",
+  "amount": 37.5,
+  "invoice": "INV-5278"
+ },
+ {
+  "quote_id": "Q-3118",
+  "client": "Cedar Textiles Group",
+  "period": "2026-11",
+  "type": "wrong_amount",
+  "amount": 295.65,
+  "invoice": "INV-5285"
+ },
+ {
+  "quote_id": "Q-3035",
+  "client": "Tamar Analytics Inc",
+  "period": "2026-06",
+  "type": "billed_in_free_month",
+  "amount": -530.19,
+  "invoice": "INV-5289"
+ },
+ {
+  "quote_id": "Q-3095",
+  "client": "Kestrel Legal LLC",
+  "period": "2026-08",
+  "type": "billed_in_free_month",
+  "amount": -452.94,
+  "invoice": "INV-5288"
+ },
+ {
+  "quote_id": "Q-3058",
+  "client": "Birch Legal LLC",
+  "period": "2026-09",
+  "type": "billed_in_free_month",
+  "amount": -4800,
+  "invoice": "INV-5287"
+ }
+]

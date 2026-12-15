@@ -1,0 +1,744 @@
+{
+  "id": "QtcMorning",
+  "name": "Quote to Cash 2: create invoices that are due",
+  "nodes": [
+    {
+      "id": "every-weekday-at-",
+      "name": "Every weekday at 7",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "options": {
+          "stripBinary": false
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "accounting",
+              "name": "accounting",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "slack_channel",
+              "name": "slack_channel",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "reminders",
+              "name": "reminders",
+              "value": "off",
+              "type": "string"
+            },
+            {
+              "id": "home_currency",
+              "name": "home_currency",
+              "value": "USD",
+              "type": "string"
+            },
+            {
+              "id": "quickbooks_url",
+              "name": "quickbooks_url",
+              "value": "https://sandbox-quickbooks.api.intuit.com",
+              "type": "string"
+            },
+            {
+              "id": "quickbooks_company_id",
+              "name": "quickbooks_company_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "quickbooks_item_id",
+              "name": "quickbooks_item_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "xero_tenant_id",
+              "name": "xero_tenant_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "xero_account_code",
+              "name": "xero_account_code",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "notes": "accounting: none, quickbooks or xero. reminders: off or gmail. Leave slack_channel empty to switch Slack off. Use the same settings in each workflow."
+    },
+    {
+      "id": "get-invoices",
+      "name": "Get invoices",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "qtc_invoices"
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "due-today",
+      "name": "Due today",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// An invoice created late is dated today, with the full payment time. It is never backdated.\nconst move = r => { const late = Math.round((Date.parse(today) - Date.parse(r.invoice_date)) / 864e5); return { ...r, invoice_date: today, due_date: new Date(Date.parse(r.due_date) + late * 864e5).toISOString().slice(0, 10) }; };\nconst s = $('Settings').first().json.accounting, today = new Date().toISOString().slice(0, 10), set = $('Settings').first().json;\nreturn $('Get invoices').all().map(i => i.json).filter(r => r.id).filter(r => ['planned', 'failed'].includes(r.status) && r.invoice_date <= today).map(move).map(r => ({ json: { ...r, to: s,\n  customer_query: \"select Id from Customer where DisplayName = '\" + String(r.client).replace(/\\\\/g, '\\\\\\\\').replace(/'/g, \"\\\\'\") + \"'\",\n  xero: { Invoices: [{ Type: 'ACCREC', Status: 'DRAFT', Contact: { Name: r.client, EmailAddress: r.billing_email }, InvoiceNumber: r.invoice, Reference: r.po_number || r.quote_id, Date: r.invoice_date, DueDate: r.due_date, LineAmountTypes: 'Exclusive', LineItems: [{ Description: r.quote_id + ', ' + r.period, Quantity: 1, UnitAmount: r.net, TaxAmount: r.tax, AccountCode: set.xero_account_code }] }] } } }));"
+      }
+    },
+    {
+      "id": "xero-",
+      "name": "Xero?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "yes",
+              "leftValue": "={{ $json.to === 'xero' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "create-the-xero-draft",
+      "name": "Create the Xero draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "xeroOAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "https://api.xero.com/api.xro/2.0/Invoices",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.xero) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "xero-tenant-id",
+              "value": "={{ $('Settings').first().json.xero_tenant_id }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.invoice }}"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "quickbooks-",
+      "name": "QuickBooks?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "yes",
+              "leftValue": "={{ $json.to === 'quickbooks' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "find-the-client-in-quickbooks",
+      "name": "Find the client in QuickBooks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        300
+      ],
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "quickBooksOAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "url": "={{ $('Settings').first().json.quickbooks_url }}/v3/company/{{ $('Settings').first().json.quickbooks_company_id }}/query",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.customer_query }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "write-the-invoices",
+      "name": "Write the invoices",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const due = $('Due today').all().map(i => i.json), s = $('Settings').first().json;\nreturn $input.all().map((i, k) => { const r = due[k], c = i.json.QueryResponse?.Customer?.[0], ok = !!c;\n  const item = (Amount, Description) => ({ DetailType: 'SalesItemLineDetail', Amount, Description, SalesItemLineDetail: { ItemRef: { value: String(s.quickbooks_item_id) } } });\n  return { json: { invoice: r.invoice, invoice_date: r.invoice_date, due_date: r.due_date, ok, problem: i.json.QueryResponse ? r.client + ' is not a client in QuickBooks' : 'QuickBooks could not be reached',\n    body: ok ? { CustomerRef: { value: c.Id }, DocNumber: r.invoice, TxnDate: r.invoice_date, DueDate: r.due_date, BillEmail: { Address: r.billing_email }, Line: [item(r.net, r.quote_id + ', ' + r.period), ...(r.tax ? [item(r.tax, 'Tax')] : [])] } : null } }; });"
+      }
+    },
+    {
+      "id": "client-found-",
+      "name": "Client found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "yes",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "create-the-quickbooks-invoice",
+      "name": "Create the QuickBooks invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        300
+      ],
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "quickBooksOAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "={{ $('Settings').first().json.quickbooks_url }}/v3/company/{{ $('Settings').first().json.quickbooks_company_id }}/invoice?requestid={{ $json.invoice }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "note-xero",
+      "name": "Note Xero",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const d = $('Due today').all().map(i => i.json);\nreturn $input.all().map((i, k) => { const id = i.json.Invoices?.[0]?.InvoiceID; return { json: { invoice: d[k].invoice, invoice_date: d[k].invoice_date, due_date: d[k].due_date, status: id ? 'sent' : 'failed', accounting: id ? 'xero ' + id : 'failed: ' + String(i.json.error?.message || i.json.error || 'no invoice number came back').slice(0, 200) } }; });"
+      }
+    },
+    {
+      "id": "note-quickbooks",
+      "name": "Note QuickBooks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const d = $('Client found?').all(0).map(i => i.json);\nreturn $input.all().map((i, k) => { const id = i.json.Invoice?.Id; return { json: { invoice: d[k].invoice, invoice_date: d[k].invoice_date, due_date: d[k].due_date, status: id ? 'sent' : 'failed', accounting: id ? 'quickbooks ' + id : 'failed: ' + String(i.json.error?.message || i.json.error || 'no invoice number came back').slice(0, 200) } }; });"
+      }
+    },
+    {
+      "id": "note-missing-clients",
+      "name": "Note missing clients",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { invoice: i.json.invoice, invoice_date: i.json.invoice_date, due_date: i.json.due_date, status: 'failed', accounting: 'failed: ' + i.json.problem } }));"
+      }
+    },
+    {
+      "id": "note-no-accounting-app",
+      "name": "Note no accounting app",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { invoice: i.json.invoice, invoice_date: i.json.invoice_date, due_date: i.json.due_date, status: 'sent', accounting: 'send by hand' } }));"
+      }
+    },
+    {
+      "id": "save-the-result",
+      "name": "Save the result",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        3840,
+        300
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "qtc_invoices"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "invoice",
+              "condition": "eq",
+              "keyValue": "={{ $json.invoice }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ $json.status }}",
+            "accounting": "={{ $json.accounting }}",
+            "invoice_date": "={{ $json.invoice_date }}",
+            "due_date": "={{ $json.due_date }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "any-failed-",
+      "name": "Any failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4080,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "yes",
+              "leftValue": "={{ $json.status === 'failed' && $('Settings').first().json.slack_channel !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "say-it-failed-in-slack",
+      "name": "Say it failed in Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4320,
+        300
+      ],
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "slackApi",
+        "options": {
+          "timeout": 60000
+        },
+        "method": "POST",
+        "url": "https://slack.com/api/chat.postMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: $('Settings').first().json.slack_channel, text: 'Invoice not created: ' + $json.invoice + '. ' + $json.accounting }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Every weekday at 7": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Get invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get invoices": {
+      "main": [
+        [
+          {
+            "node": "Due today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Due today": {
+      "main": [
+        [
+          {
+            "node": "Xero?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xero?": {
+      "main": [
+        [
+          {
+            "node": "Create the Xero draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "QuickBooks?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the Xero draft": {
+      "main": [
+        [
+          {
+            "node": "Note Xero",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note Xero": {
+      "main": [
+        [
+          {
+            "node": "Save the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the result": {
+      "main": [
+        [
+          {
+            "node": "Any failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any failed?": {
+      "main": [
+        [
+          {
+            "node": "Say it failed in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QuickBooks?": {
+      "main": [
+        [
+          {
+            "node": "Find the client in QuickBooks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note no accounting app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find the client in QuickBooks": {
+      "main": [
+        [
+          {
+            "node": "Write the invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the invoices": {
+      "main": [
+        [
+          {
+            "node": "Client found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client found?": {
+      "main": [
+        [
+          {
+            "node": "Create the QuickBooks invoice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note missing clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the QuickBooks invoice": {
+      "main": [
+        [
+          {
+            "node": "Note QuickBooks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note QuickBooks": {
+      "main": [
+        [
+          {
+            "node": "Save the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note missing clients": {
+      "main": [
+        [
+          {
+            "node": "Save the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note no accounting app": {
+      "main": [
+        [
+          {
+            "node": "Save the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,177 @@
+[
+ {
+  "quote_id": "Q-3000",
+  "client": "Umber Energy Inc",
+  "period": "setup",
+  "type": "wrong_amount",
+  "amount": 375,
+  "invoice": "INV-5001"
+ },
+ {
+  "quote_id": "Q-3005",
+  "client": "Yarrow Energy LLC",
+  "period": "2026-07",
+  "type": "wrong_amount",
+  "amount": 228,
+  "invoice": "INV-5016"
+ },
+ {
+  "quote_id": "Q-3006",
+  "client": "Zephyr Studios Inc",
+  "period": "2026-09",
+  "type": "never_invoiced",
+  "amount": 1747.95
+ },
+ {
+  "quote_id": "Q-3022",
+  "client": "Zephyr Logistics Ltd",
+  "period": "2026-11",
+  "type": "never_invoiced",
+  "amount": 293.48
+ },
+ {
+  "quote_id": "Q-3030",
+  "client": "Garnet Textiles Ltd",
+  "period": "2026-10",
+  "type": "billed_twice",
+  "amount": -231,
+  "invoice": "INV-5072"
+ },
+ {
+  "quote_id": "Q-3031",
+  "client": "Alder Freight Ltd",
+  "period": "setup",
+  "type": "never_invoiced",
+  "amount": 3000
+ },
+ {
+  "quote_id": "Q-3032",
+  "client": "Quartz Textiles Ltd",
+  "period": "setup",
+  "type": "never_invoiced",
+  "amount": 500
+ },
+ {
+  "quote_id": "Q-3034",
+  "client": "Yarrow Analytics LLC",
+  "period": "2026-10",
+  "type": "never_invoiced",
+  "amount": 124
+ },
+ {
+  "quote_id": "Q-3034",
+  "client": "Yarrow Analytics LLC",
+  "period": "2026-11",
+  "type": "wrong_amount",
+  "amount": 18.6,
+  "invoice": "INV-5085"
+ },
+ {
+  "quote_id": "Q-3052",
+  "client": "Lark Studios Inc",
+  "period": "2026-10",
+  "type": "never_invoiced",
+  "amount": 540.65
+ },
+ {
+  "quote_id": "Q-3054",
+  "client": "Alder Textiles LLC",
+  "period": "setup",
+  "type": "never_invoiced",
+  "amount": 3000
+ },
+ {
+  "quote_id": "Q-3054",
+  "client": "Alder Textiles LLC",
+  "period": "2026-07",
+  "type": "billed_twice",
+  "amount": -342.24,
+  "invoice": "INV-5136"
+ },
+ {
+  "quote_id": "Q-3055",
+  "client": "Garnet Legal Group",
+  "period": "2026-11",
+  "type": "never_invoiced",
+  "amount": 4112.33
+ },
+ {
+  "quote_id": "Q-3057",
+  "client": "Sable Foods Group",
+  "period": "2026-07",
+  "type": "wrong_amount",
+  "amount": 25.44,
+  "invoice": "INV-5143"
+ },
+ {
+  "quote_id": "Q-3064",
+  "client": "Falcon Freight Group",
+  "period": "setup",
+  "type": "never_invoiced",
+  "amount": 500
+ },
+ {
+  "quote_id": "Q-3076",
+  "client": "Juniper Health LLC",
+  "period": "2026-06",
+  "type": "wrong_amount",
+  "amount": 173.7,
+  "invoice": "INV-5193"
+ },
+ {
+  "quote_id": "Q-3085",
+  "client": "Ember Media Group",
+  "period": "2026-06",
+  "type": "wrong_amount",
+  "amount": -266.1,
+  "invoice": "INV-5210"
+ },
+ {
+  "quote_id": "Q-3087",
+  "client": "Harbour Energy Ltd",
+  "period": "2026-09",
+  "type": "billed_twice",
+  "amount": -4464,
+  "invoice": "INV-5216"
+ },
+ {
+  "quote_id": "Q-3090",
+  "client": "Garnet Textiles Ltd",
+  "period": "2026-10",
+  "type": "wrong_amount",
+  "amount": 69.99,
+  "invoice": "INV-5226"
+ },
+ {
+  "quote_id": "Q-3090",
+  "client": "Garnet Textiles Ltd",
+  "period": "2026-11",
+  "type": "wrong_amount",
+  "amount": 48.83,
+  "invoice": "INV-5227"
+ },
+ {
+  "quote_id": "Q-3013",
+  "client": "Orchid Foods Inc",
+  "period": "2026-06",
+  "type": "billed_in_free_month",
+  "amount": -735.3,
+  "invoice": "INV-5295"
+ },
+ {
+  "quote_id": "Q-3004",
+  "client": "Juniper Textiles Inc",
+  "period": "2026-09",
+  "type": "billed_in_free_month",
+  "amount": -3546.66,
+  "invoice": "INV-5294"
+ },
+ {
+  "quote_id": "Q-3108",
+  "client": "Pine Analytics Ltd",
+  "period": "2026-09",
+  "type": "billed_in_free_month",
+  "amount": -79.2,
+  "invoice": "INV-5293"
+ }
+]

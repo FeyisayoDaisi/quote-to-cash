@@ -1,0 +1,319 @@
+[
+ {
+  "payment_id": "B012",
+  "payer": "BIRCH LEGAL LLC",
+  "reference": "Q-3112",
+  "amount": "817.62",
+  "why": "This quote has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5274",
+   "INV-5275"
+  ]
+ },
+ {
+  "payment_id": "B137",
+  "payer": "BIRCH ENERGY LLC",
+  "reference": "Q-3052",
+  "amount": "760.8",
+  "why": "This quote has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5120",
+   "INV-5121",
+   "INV-5122"
+  ]
+ },
+ {
+  "payment_id": "B022",
+  "payer": "VALE STUDIOS",
+  "reference": "TRANSFER",
+  "amount": "907.99",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5252",
+   "INV-5253"
+  ]
+ },
+ {
+  "payment_id": "B065",
+  "payer": "NIMBUS LEGAL LTD",
+  "reference": "Q-3000",
+  "amount": "496.65",
+  "why": "This quote has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5001",
+   "INV-5002",
+   "INV-5003"
+  ]
+ },
+ {
+  "payment_id": "B201",
+  "payer": "INTEREST",
+  "reference": "",
+  "amount": "246",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": []
+ },
+ {
+  "payment_id": "B062",
+  "payer": "VALE STUDIOS",
+  "reference": "",
+  "amount": "907.99",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5252",
+   "INV-5253",
+   "INV-5254"
+  ]
+ },
+ {
+  "payment_id": "B204",
+  "payer": "TAX OFFICE",
+  "reference": "",
+  "amount": "619",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": []
+ },
+ {
+  "payment_id": "B070",
+  "payer": "MAPLE HOLDINGS",
+  "reference": "",
+  "amount": "3060.0",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": [
+   "INV-5056",
+   "INV-5058"
+  ]
+ },
+ {
+  "payment_id": "B128",
+  "payer": "ZEPHYR HOLDINGS",
+  "reference": "",
+  "amount": "88.3",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": [
+   "INV-5064",
+   "INV-5065",
+   "INV-5066"
+  ]
+ },
+ {
+  "payment_id": "B079",
+  "payer": "KESTREL HOLDINGS",
+  "reference": "",
+  "amount": "1152.0",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": [
+   "INV-5060"
+  ]
+ },
+ {
+  "payment_id": "B163",
+  "payer": "BIRCH ENERGY",
+  "reference": "TRANSFER",
+  "amount": "760.8",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5120",
+   "INV-5122"
+  ]
+ },
+ {
+  "payment_id": "B122",
+  "payer": "TAMAR ANALYTICS",
+  "reference": "TRANSFER",
+  "amount": "3748.16",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5202",
+   "INV-5203"
+  ]
+ },
+ {
+  "payment_id": "B205",
+  "payer": "INTEREST",
+  "reference": "",
+  "amount": "565",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": []
+ },
+ {
+  "payment_id": "B016",
+  "payer": "FALCON FOODS LTD",
+  "reference": "Q-3083",
+  "amount": "1005.02",
+  "why": "This quote has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5206",
+   "INV-5208",
+   "INV-5209"
+  ]
+ },
+ {
+  "payment_id": "B068",
+  "payer": "MAPLE ANALYTICS INC",
+  "reference": "INV-5213",
+  "amount": "852.0",
+  "why": "The invoice it names is already paid. This may be a second payment.",
+  "maybe": [
+   "INV-5213"
+  ]
+ },
+ {
+  "payment_id": "B202",
+  "payer": "INTEREST",
+  "reference": "",
+  "amount": "2820",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": []
+ },
+ {
+  "payment_id": "B040",
+  "payer": "LARK HOLDINGS",
+  "reference": "",
+  "amount": "600.0",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": [
+   "INV-5021",
+   "INV-5027"
+  ]
+ },
+ {
+  "payment_id": "B097",
+  "payer": "TAMAR ANALYTICS INC",
+  "reference": "Q-3035",
+  "amount": "530.19",
+  "why": "This quote has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5289",
+   "INV-5085",
+   "INV-5086"
+  ]
+ },
+ {
+  "payment_id": "B024",
+  "payer": "LARK TEXTILES",
+  "reference": "",
+  "amount": "88.3",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5064",
+   "INV-5065",
+   "INV-5067"
+  ]
+ },
+ {
+  "payment_id": "B017",
+  "payer": "ALDER LEGAL",
+  "reference": "services",
+  "amount": "751.0",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5193",
+   "INV-5194"
+  ]
+ },
+ {
+  "payment_id": "B135",
+  "payer": "IRIS FREIGHT",
+  "reference": "",
+  "amount": "532.0",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5241",
+   "INV-5242"
+  ]
+ },
+ {
+  "payment_id": "B027",
+  "payer": "FALCON LEGAL INC",
+  "reference": "INV-5138",
+  "amount": "118.0",
+  "why": "The invoice it names is already paid. This may be a second payment.",
+  "maybe": [
+   "INV-5138"
+  ]
+ },
+ {
+  "payment_id": "B203",
+  "payer": "CARD REFUND",
+  "reference": "",
+  "amount": "3203",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": []
+ },
+ {
+  "payment_id": "B200",
+  "payer": "INTEREST",
+  "reference": "",
+  "amount": "3193",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": []
+ },
+ {
+  "payment_id": "B102",
+  "payer": "DUNE HOLDINGS",
+  "reference": "",
+  "amount": "88.3",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": [
+   "INV-5064",
+   "INV-5065",
+   "INV-5067"
+  ]
+ },
+ {
+  "payment_id": "B035",
+  "payer": "WILLOW LOGISTICS INC",
+  "reference": "INV-5260",
+  "amount": "100.0",
+  "why": "The invoice it names is already paid. This may be a second payment.",
+  "maybe": [
+   "INV-5260"
+  ]
+ },
+ {
+  "payment_id": "B011",
+  "payer": "ZEPHYR TEXTILES",
+  "reference": "TRANSFER",
+  "amount": "391.9",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5129",
+   "INV-5131"
+  ]
+ },
+ {
+  "payment_id": "B066",
+  "payer": "DUNE HOLDINGS",
+  "reference": "",
+  "amount": "500.0",
+  "why": "No invoice number, and the payer is not a client we know.",
+  "maybe": [
+   "INV-5055",
+   "INV-5278",
+   "INV-5105"
+  ]
+ },
+ {
+  "payment_id": "B126",
+  "payer": "YARROW FREIGHT INC",
+  "reference": "INV-5268",
+  "amount": "365.7",
+  "why": "The invoice it names is already paid. This may be a second payment.",
+  "maybe": [
+   "INV-5268"
+  ]
+ },
+ {
+  "payment_id": "B164",
+  "payer": "VALE MEDIA",
+  "reference": "TRANSFER",
+  "amount": "898.0",
+  "why": "This client has several open invoices for exactly this amount.",
+  "maybe": [
+   "INV-5150",
+   "INV-5153",
+   "INV-5155"
+  ]
+ }
+]
